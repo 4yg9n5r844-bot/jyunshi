@@ -1,0 +1,662 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</p>
+<p class="p1">&lt;meta name="theme-color" content="#0C4B8A"&gt;</p>
+<p class="p1">&lt;meta name="mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-title" content="巡視記録"&gt;</p>
+<p class="p1">&lt;title&gt;巡視記録アプリ&lt;/title&gt;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">(function(){\n<span class="Apple-converted-space">  </span>const manifest={name:"巡視記録アプリ",short_name:"巡視記録",description:"設備巡視記録の入力・Excel出力アプリ",start_url:"./index.html",display:"standalone",orientation:"portrait",theme_color:"#0C4B8A",background_color:"#f0f4f8",lang:"ja",icons:[{src:makeIcon(192),sizes:"192x192",type:"image/png",purpose:"any maskable"},{src:makeIcon(512),sizes:"512x512",type:"image/png",purpose:"any maskable"}]};\n<span class="Apple-converted-space">  </span>function makeIcon(size){const c=document.createElement('canvas');c.width=size;c.height=size;const ctx=c.getContext('2d');ctx.fillStyle='#0C4B8A';ctx.fillRect(0,0,size,size);ctx.fillStyle='#FFF';ctx.font='bold '+(size*0.4)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('巡視',size/2,size/2);return c.toDataURL();}\n<span class="Apple-converted-space">  </span>const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});\n<span class="Apple-converted-space">  </span>const url=URL.createObjectURL(blob);\n<span class="Apple-converted-space">  </span>const link=document.createElement('link');link.rel='manifest';link.href=url;\n<span class="Apple-converted-space">  </span>document.head.appendChild(link);\n})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--primary: #0C4B8A;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--primary-light: #1A66B2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg: #f0f4f8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--surface: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text: #333333;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text-muted: #666666;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border: #dddddd;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--success: #2e7d32;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--danger: #c62828;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--safe-top: env(safe-area-inset-top, 0px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--safe-bottom: env(safe-area-inset-bottom, 0px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body { background: var(--bg); color: var(--text); padding-top: var(--safe-top); padding-bottom: calc(60px + var(--safe-bottom)); font-size: 16px; line-height: 1.5; -webkit-user-select: none; user-select: none; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>header { background: var(--primary); color: #fff; padding: calc(15px + var(--safe-top)) 15px 15px; position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header h1 { font-size: 20px; font-weight: bold; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.container { padding: calc(65px + var(--safe-top)) 15px 20px; max-width: 600px; margin: 0 auto; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.screen { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.screen.active { display: block; animation: fadeIn 0.2s ease-out; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card { background: var(--surface); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid rgba(0,0,0,0.05); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 8px; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.form-group { margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 15px; color: #444; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type="text"], input[type="number"], input[type="date"], input[type="time"], textarea, select {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; background: #fff; appearance: none; -webkit-appearance: none; outline: none; transition: border-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(12,75,138,0.1); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.radio-group { display: flex; gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.radio-btn { flex: 1; position: relative; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.radio-btn input { position: absolute; opacity: 0; width: 0; height: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.radio-btn label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block; text-align: center; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.2s; margin-bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.radio-btn input:checked + label { background: var(--primary); color: #fff; border-color: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.radio-btn.danger input:checked + label { background: var(--danger); color: #fff; border-color: var(--danger); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; text-decoration: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn:active { background: var(--primary-light); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-secondary { background: #6c757d; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-secondary:active { background: #5a6268; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); box-shadow: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-outline:active { background: rgba(12,75,138,0.05); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-bar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed; bottom: 0; left: 0; right: 0; height: calc(60px + var(--safe-bottom)); background: var(--surface); border-top: 1px solid var(--border); display: flex; z-index: 100; padding-bottom: var(--safe-bottom);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; font-size: 11px; font-weight: bold; background: none; border: none; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-item svg { width: 24px; height: 24px; margin-bottom: 4px; fill: currentColor; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-item.active { color: var(--primary); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.list-item { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.list-item-info { flex: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.list-item-date { font-weight: bold; font-size: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.list-item-meta { font-size: 13px; color: var(--text-muted); margin-top: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge { display: inline-block; padding: 2px 6px; font-size: 11px; font-weight: bold; border-radius: 4px; color: #fff; margin-left: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge-success { background: var(--success); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge-danger { background: var(--danger); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-header { text-align: center; font-weight: bold; font-size: 13px; color: var(--text-muted); padding: 5px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-day { background: #fff; aspect-ratio: 1; border-radius: 6px; border: 1px solid #eee; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; position: relative; font-size: 12px; font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-day.empty { background: transparent; border: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-day.has-record { border-color: var(--primary); background: rgba(12,75,138,0.03); cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-day.has-danger { border-color: var(--danger); background: rgba(198,40,40,0.03); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-dot-container { display: flex; gap: 2px; justify-content: center; width: 100%; position: absolute; bottom: 4px; left: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.calendar-dot { width: 5px; height: 5px; border-radius: 5px; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal.active { display: flex; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal-content { background: #fff; width: 100%; max-width: 500px; border-radius: 12px; max-height: 80vh; overflow-y: auto; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal-title { font-size: 18px; font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #aaa; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.detail-label { color: var(--text-muted); font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.detail-value { font-weight: bold; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(0,0,0,0.8); color: #fff; padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: bold; z-index: 2000; opacity: 0; transition: all 0.3s; pointer-events: none; text-align: center; width: 80%; max-width: 300px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media print {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { padding: 0; background: #fff; font-size: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header, .nav-bar, .container, .modal, .toast { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#print-root { display: block !important; padding: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>th, td { border: 1px solid #000; padding: 6px; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>th { background: #f2f2f2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.page-break { page-break-before: always; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#print-root { display: none; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1 id="page-title"&gt;設備巡視記録&lt;/h1&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="screen-home" class="screen active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn" onclick="showScreen('input'); openNewInput();"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg style="width:20px;height:20px;margin-right:8px;vertical-align:middle;fill:#fff" viewBox="0 0 24 24"&gt;&lt;path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>新規巡視記録の入力</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex;justify-content:between;align-items:center;margin-bottom:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-title" style="margin-bottom:0"&gt;履歴カレンダー&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex;gap:5px;align-items:center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-outline" style="padding:4px 10px;font-size:13px;width:auto" onclick="moveMonth(-1)"&gt;◀&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="calendar-month-label" style="font-weight:bold;font-size:15px;min-width:75px;text-align:center"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-outline" style="padding:4px 10px;font-size:13px;width:auto" onclick="moveMonth(1)"&gt;▶&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="calendar-grid" id="calendar-grid-head"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="calendar-header"&gt;日&lt;/div&gt;&lt;div class="calendar-header"&gt;月&lt;/div&gt;&lt;div class="calendar-header"&gt;火&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="calendar-header"&gt;水&lt;/div&gt;&lt;div class="calendar-header"&gt;木&lt;/div&gt;&lt;div class="calendar-header"&gt;金&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="calendar-header"&gt;土&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="calendar-grid" id="calendar-grid-body"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-title"&gt;最近のデータ (最大5件)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="recent-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="screen-input" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-title"&gt;巡視情報&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;巡視年月日&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="date" id="f_date"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;巡視時間&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="time" id="f_time"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;点検者&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" id="f_inspector" placeholder="点検者名を入力"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-title"&gt;点検項目&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;受電電圧 (V)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="number" id="f_v_val" placeholder="例: 6600" inputmode="numeric"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;受電電流 (A)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="number" id="f_a_val" placeholder="例: 45" inputmode="numeric"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;漏電状況&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="radio-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="radio-btn"&gt;&lt;input type="radio" name="f_leak" id="leak_ok" value="不検出" checked&gt;&lt;label for="leak_ok"&gt;不検出 (良)&lt;/label&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="radio-btn danger"&gt;&lt;input type="radio" name="f_leak" id="leak_ng" value="検出"&gt;&lt;label for="leak_ng"&gt;検出 (非)&lt;/label&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;トランス温度 (℃)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="number" id="f_tr_temp" placeholder="例: 55" inputmode="numeric"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;特記事項・報告&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="f_note" rows="3" placeholder="異常等があれば記入"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex;gap:15px;margin-bottom:20px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-secondary" style="flex:1" onclick="showScreen('home')"&gt;キャンセル&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn" style="flex:2" id="save-btn" onclick="saveInput()"&gt;データを保存&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="screen-data" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-title"&gt;データ出力・管理&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:14px;color:var(--text-muted);margin-bottom:15px"&gt;蓄積されたデータをパソコン用（Excel等）にTSV出力したり、印刷用画面を表示できます。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-outline" style="margin-bottom:12px" onclick="exportTSV()"&gt;全データをTSV形式で出力 (Excel用)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-outline" style="margin-bottom:12px" onclick="openPrintModal()"&gt;帳票・印刷メニューを開く&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-secondary" style="margin-bottom:12px;background:#c62828" onclick="clearAllData()"&gt;【注意】端末内のデータを全消去&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-title"&gt;全履歴一覧 (&lt;span id="total-count"&gt;0&lt;/span&gt;件)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="all-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;nav class="nav-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="nav-item active" id="nav-home" onclick="showScreen('home')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/&gt;&lt;/svg&gt;ホーム</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="nav-item" id="nav-data" onclick="showScreen('data')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12,16A3,3 0 0,1 9,13A3,3 0 0,1 12,10A3,3 0 0,1 15,13A3,3 0 0,1 12,16M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z"/&gt;&lt;/svg&gt;データ管理</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p1">&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="modal" id="detail-modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="modal-title"&gt;巡視記録詳細&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="close-btn" onclick="closeModal('detail-modal')"&gt;×&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="detail-body"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-outline" style="margin-top:15px;color:var(--danger);border-color:var(--danger)" id="delete-record-btn"&gt;このレコードを削除&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="modal" id="print-modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="modal-title"&gt;印刷・帳票出力&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="close-btn" onclick="closeModal('print-modal')"&gt;×&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;印刷対象月を選択&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex;gap:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="print-year" style="flex:1"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="print-month" style="flex:1"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn" style="margin-bottom:10px" onclick="printMonthlyTable()"&gt;選択した月の月報を印刷&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-outline" onclick="showPrintMonthly()"&gt;今月の月報を即時印刷&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="toast" id="toast"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="print-root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>⚠️【最重要設定】ここにGoogle GASの「ウェブアプリURL」を貼り付けてください</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwqw8YkcrnsxVsUlezbuEG0IaFEoy6pNznkc4JHIvnjqbemefigLM9PFtNevtn6N0JTaw/exec";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>STATE &amp; STORAGE</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">let currentYear = new Date().getFullYear();</p>
+<p class="p1">let currentMonth = new Date().getMonth() + 1;</p>
+<p class="p1">let monthlyYear = currentYear;</p>
+<p class="p1">let monthlyMonth = currentMonth;</p>
+<p class="p2"><br></p>
+<p class="p1">function getRecords() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const data = localStorage.getItem('junshi_records');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return data ? JSON.parse(data) : {};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function saveRecords(records) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem('junshi_records', JSON.stringify(records));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderHome();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderDataList();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>NAVIGATION &amp; UI</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">function showScreen(screenId) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.screen').forEach(s =&gt; s.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.nav-item').forEach(n =&gt; n.classList.remove('active'));</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(`screen-${screenId}`).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nav = document.getElementById(`nav-${screenId}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(nav) nav.classList.add('active');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const titleMap = { home: '設備巡視記録', input: '巡視記録入力', data: 'データ管理・一覧' };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('page-title').innerText = titleMap[screenId] || '設備巡視記録';</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(screenId === 'home') renderHome();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(screenId === 'data') renderDataList();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.scrollTo(0,0);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showToast(msg) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const t = document.getElementById('toast');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>t.innerText = msg;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>t.classList.add('show');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; t.classList.remove('show'), 2500);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function openModal(id) { document.getElementById(id).classList.add('active'); }</p>
+<p class="p1">function closeModal(id) { document.getElementById(id).classList.remove('active'); }</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>INPUT ACTIONS</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">function pad(n) { return n &lt; 10 ? '0' + n : n; }</p>
+<p class="p2"><br></p>
+<p class="p1">function openNewInput() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f_date').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f_time').value = `${pad(now.getHours())}:${pad(now.getMinutes())}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f_v_val').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f_a_val').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('leak_ok').checked = true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f_tr_temp').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f_note').value = '';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// データ保存（ローカルストレージ ＋ スプレッドシート同時送信）</p>
+<p class="p1">async function saveInput() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dVal = document.getElementById('f_date').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tVal = document.getElementById('f_time').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const inspector = document.getElementById('f_inspector').value.trim();</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!dVal || !tVal || !inspector) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast('年月日、時間、点検者は必須です');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const id = dVal.replace(/-/g, '') + tVal.replace(/:/g, '') + '_' + Math.random().toString(36).substring(2,7);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dateKey = dVal.replace(/-/g, ''); // YYYYMMDD</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const record = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: id,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dateKey: dateKey,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dateObj: dVal,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeObj: tVal,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inspector: inspector,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>v_val: document.getElementById('f_v_val').value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a_val: document.getElementById('f_a_val').value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>leak_status: document.querySelector('input[name="f_leak"]:checked').value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tr_temp: document.getElementById('f_tr_temp').value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>note: document.getElementById('f_note').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timestamp: new Date().toISOString()</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 1. ローカルストレージに保存</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = getRecords();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>records[id] = record;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveRecords(records);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 保存ボタンを無効化（二重送信防止）</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const saveBtn = document.getElementById('save-btn');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveBtn.innerText = "同期送信中...";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>showToast('端末内に保存しました。スプレッドシートへ同期中...');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 2. Googleスプレッドシート（GAS）へ送信</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (GAS_WEB_APP_URL === "https://script.google.com/macros/s/XXXXX/exec") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>console.warn("GASのURLが初期値のままです。スプレッドシート連携はスキップされます。");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showBtnReset();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showScreen('home');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// CORSエラー回避のため no-cors モードで送信</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await fetch(GAS_WEB_APP_URL, {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>method: "POST",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mode: "no-cors",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>headers: { "Content-Type": "application/json" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body: JSON.stringify(record)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast('スプレッドシートへの保存が完了しました！');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>console.error("スプレッドシートへの送信に失敗しました:", error);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert("スプレッドシートへの送信に失敗しました。端末内には保存されていますので、後ほどTSV出力等でバックアップしてください。");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showBtnReset();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showScreen('home');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function showBtnReset() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveBtn.innerText = "データを保存";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>RENDER COMPONENT</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">function buildListItemHtml(r) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const isNg = r.leak_status === '検出';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const badge = isNg ? '&lt;span class="badge badge-danger"&gt;漏電検出&lt;/span&gt;' : '&lt;span class="badge badge-success"&gt;良&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="list-item" onclick="openDetail('${r.id}')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="list-item-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="list-item-date"&gt;${r.dateObj} ${r.timeObj} ${badge}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="list-item-meta"&gt;点検者: ${r.inspector} | 電圧: ${r.v_val||'-'}V | 電流: ${r.a_val||'-'}A | トランス: ${r.tr_temp||'-'}℃&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg style="width:20px;height:20px;fill:var(--text-muted)" viewBox="0 0 24 24"&gt;&lt;path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderHome() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = Object.values(getRecords()).sort((a,b) =&gt; b.timestamp.localeCompare(a.timestamp));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const recent = records.slice(0, 5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = document.getElementById('recent-list');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!recent.length) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.innerHTML = '&lt;p style="color:var(--text-muted);font-size:14px;text-align:center;padding:10px 0;"&gt;記録がありません&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.innerHTML = recent.map(r =&gt; buildListItemHtml(r)).join('');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderCalendar();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderDataList() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = Object.values(getRecords()).sort((a,b) =&gt; b.timestamp.localeCompare(a.timestamp));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('total-count').innerText = records.length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = document.getElementById('all-list');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!records.length) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.innerHTML = '&lt;p style="color:var(--text-muted);font-size:14px;text-align:center;padding:10px 0;"&gt;記録がありません&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.innerHTML = records.map(r =&gt; buildListItemHtml(r)).join('');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>CALENDAR COMPONENT</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">function moveMonth(dir) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentMonth += dir;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(currentMonth &gt; 12) { currentMonth = 1; currentYear++; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(currentMonth &lt; 1) { currentMonth = 12; currentYear--; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderCalendar();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderCalendar() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('calendar-month-label').innerText = `${currentYear}年 ${currentMonth}月`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const firstDay = new Date(currentYear, currentMonth - 1, 1).getDay();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const numDays = new Date(currentYear, currentMonth, 0).getDate();</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = getRecords();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayMap = {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Object.values(records).forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(r.dateKey.startsWith(`${currentYear}${pad(currentMonth)}`)) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d = parseInt(r.dateKey.substring(6,8));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!dayMap[d]) dayMap[d] = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dayMap[d].push(r);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0; i&lt;firstDay; i++) { html += '&lt;div class="calendar-day empty"&gt;&lt;/div&gt;'; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let d=1; d&lt;=numDays; d++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dayRecs = dayMap[d] || [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let classes = 'calendar-day';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(dayRecs.length) classes += ' has-record';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(dayRecs.some(r =&gt; r.leak_status === '検出')) classes += ' has-danger';</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let dots = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(dayRecs.length) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dots = '&lt;div class="calendar-dot-container"&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dayRecs.slice(0,3).forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const color = r.leak_status === '検出' ? 'var(--danger)' : 'var(--primary)';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dots += `&lt;div class="calendar-dot" style="background:${color}"&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dots += '&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const clickAttr = dayRecs.length ? `onclick="openDayDetail(${currentYear}, ${currentMonth}, ${d})"` : '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;div class="${classes}" ${clickAttr}&gt;${d}${dots}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('calendar-grid-body').innerHTML = html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>DETAIL COMPONENT</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">function openDetail(id) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const r = getRecords()[id];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!r) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const html = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="detail-row"&gt;&lt;span class="detail-label"&gt;巡視日時&lt;/span&gt;&lt;span class="detail-value"&gt;${r.dateObj} ${r.timeObj}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="detail-row"&gt;&lt;span class="detail-label"&gt;点検者&lt;/span&gt;&lt;span class="detail-value"&gt;${r.inspector}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="detail-row"&gt;&lt;span class="detail-label"&gt;受電電圧&lt;/span&gt;&lt;span class="detail-value"&gt;${r.v_val ? r.v_val+' V' : '-'}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="detail-row"&gt;&lt;span class="detail-label"&gt;受電電流&lt;/span&gt;&lt;span class="detail-value"&gt;${r.a_val ? r.a_val+' A' : '-'}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="detail-row"&gt;&lt;span class="detail-label"&gt;漏電状況&lt;/span&gt;&lt;span class="detail-value" style="color:${r.leak_status==='検出'?'var(--danger)':'var(--success)'}"&gt;${r.leak_status}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="detail-row"&gt;&lt;span class="detail-label"&gt;トランス温度&lt;/span&gt;&lt;span class="detail-value"&gt;${r.tr_temp ? r.tr_temp+' ℃' : '-'}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-top:15px"&gt;&lt;div class="detail-label" style="margin-bottom:5px"&gt;特記事項・報告&lt;/div&gt;&lt;div style="background:#f5f5f5;padding:10px;border-radius:6px;font-size:14px;white-space:pre-wrap;min-height:40px;font-weight:bold"&gt;${r.note || '特記事項なし'}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('detail-body').innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('delete-record-btn').onclick = () =&gt; deleteRecord(id);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>openModal('detail-modal');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function openDayDetail(y, m, d) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dKey = `${y}${pad(m)}${pad(d)}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayRecs = Object.values(getRecords()).filter(r =&gt; r.dateKey === dKey).sort((a,b)=&gt;a.timeObj.localeCompare(b.timeObj));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(dayRecs.length === 1) { openDetail(dayRecs[0].id); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(dayRecs.length &gt; 1) { openDetail(dayRecs[dayRecs.length-1].id); }</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function deleteRecord(id) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!confirm('このレコードを端末内から削除しますか？\n(注意: スプレッドシート側のデータは削除されません)')) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = getRecords();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>delete records[id];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveRecords(records);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>closeModal('detail-modal');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showToast('レコードを削除しました');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function clearAllData() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!confirm('警告: 端末内のすべての巡視記録データが消去されます。本当によろしいですか？\n(スプレッドシート側のデータは消えません)')) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(confirm('本当の本当に消去しますか？復元はできません。')) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.removeItem('junshi_records');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveRecords({});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showToast('データを全消去しました');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>DATA EXPORT (TSV / EXCEL)</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">function exportTSV() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = Object.values(getRecords()).sort((a,b) =&gt; a.dateObj.localeCompare(b.dateObj) || a.timeObj.localeCompare(b.timeObj));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!records.length) { showToast('出力するデータがありません'); return; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let tsv = '巡視年月日\t巡視時間\t点検者\t受電電圧(V)\t受電電流(A)\t漏電状況\tトランス温度(℃)\t特記事項・報告\r\n';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>records.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tsv += `${r.dateObj}\t${r.timeObj}\t${r.inspector}\t${r.v_val||''}\t${r.a_val||''}\t${r.leak_status}\t${r.tr_temp||''}\t${(r.note||'').replace(/\r?\n/g, ' ')}\r\n`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const blob = new Blob([bom, tsv], { type: 'text/tab-separated-values;charset=utf-8;' });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.download = `設備巡視記録データ_${new Date().getFullYear()}${pad(new Date().getMonth()+1)}${pad(new Date().getDate())}.tsv`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showToast('TSVファイルをダウンロードしました');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>PRINT REPORT COMPONENT</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">function openPrintModal() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = Object.values(getRecords());</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const years = new Set();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>records.forEach(r =&gt; years.add(r.dateObj.substring(0,4)));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!years.size) years.add(new Date().getFullYear().toString());</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ySel = document.getElementById('print-year');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ySel.innerHTML = Array.from(years).sort().map(y =&gt; `&lt;option value="${y}" ${y==monthlyYear?'selected':''}&gt;${y}年&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mSel = document.getElementById('print-month');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mSel.innerHTML = Array.from({length:12}, (_,i)=&gt;i+1).map(m =&gt; `&lt;option value="${m}" ${m==monthlyMonth?'selected':''}&gt;${m}月&lt;/option&gt;`).join('');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>openModal('print-modal');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function buildPrintTableHtml(monthRecs, isMonthly=true) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const title = isMonthly ? `${monthlyYear}年 ${monthlyMonth}月 設備巡視月報` : "設備巡視記録票";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let rows = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>monthRecs.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rows += `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r.dateObj}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r.timeObj}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r.inspector}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r.v_val || '-'}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r.a_val || '-'}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td style="color:${r.leak_status==='検出'?'red':'black'}"&gt;${r.leak_status}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r.tr_temp || '-'}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td style="text-align:left"&gt;${r.note || '-'}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;${title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="text-align:right;margin-bottom:10px;font-size:11px"&gt;印刷日: ${new Date().toLocaleDateString()}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th style="width:12%"&gt;年月日&lt;/th&gt;&lt;th style="width:8%"&gt;時間&lt;/th&gt;&lt;th style="width:10%"&gt;点検者&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th style="width:10%"&gt;電圧(V)&lt;/th&gt;&lt;th style="width:10%"&gt;電流(A)&lt;/th&gt;&lt;th style="width:10%"&gt;漏電&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th style="width:10%"&gt;トランス(℃)&lt;/th&gt;&lt;th style="width:30%"&gt;特記事項・報告&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;tbody&gt;${rows}&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showPrintMonthly() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>closeModal('print-modal');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ym = `${now.getFullYear()}${pad(now.getMonth()+1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = getRecords();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const monthRecs = Object.values(records).filter(r=&gt;r.dateKey.startsWith(ym)).sort((a,b)=&gt;a.dateObj.localeCompare(b.dateObj));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!monthRecs.length){ showToast('今月の記録がありません'); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('print-root').innerHTML = buildPrintTableHtml(monthRecs, true);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{ window.print(); document.getElementById('print-root').innerHTML=''; }, 200);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function printMonthlyTable() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>monthlyYear = document.getElementById('print-year').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>monthlyMonth = parseInt(document.getElementById('print-month').value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>closeModal('print-modal');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ym = `${monthlyYear}${pad(monthlyMonth)}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const records = getRecords();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const monthRecs = Object.values(records).filter(r=&gt;r.dateKey.startsWith(ym)).sort((a,b)=&gt;a.dateObj.localeCompare(b.dateObj));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!monthRecs.length){ showToast('この月の記録がありません'); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('print-root').innerHTML = buildPrintTableHtml(monthRecs, true);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{ window.print(); document.getElementById('print-root').innerHTML=''; }, 200);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>INIT</p>
+<p class="p1">// =========================================================</p>
+<p class="p1">window.addEventListener('DOMContentLoaded', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderHome();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showScreen('home');</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
